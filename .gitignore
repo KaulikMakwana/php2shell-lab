@@ -2,3 +2,5 @@
 lab/cores/
 # session/memory state — not part of the lab
 .remember/
+# python bytecode
+__pycache__/
