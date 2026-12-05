@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XAMPP HOW-TO Guides</title>
+<link rel="stylesheet" href="/dashboard/style.css">
+</head><body>
+<div class="labwarn">LOCAL LAB TARGET &mdash; DELIBERATELY VULNERABLE (PHP2Shell)</div>
+<header><h1>XAMPP <b>for Linux</b> 8.3.6</h1></header>
+<nav><a href="/dashboard/index.html">Dashboard</a><a href="/applications.html">Applications</a><a href="/dashboard/faq.html">FAQs</a><a href="/dashboard/howto.html">HOW-TO Guides</a><a target="_blank" href="/dashboard/phpinfo.php">PHPInfo</a><a href="/phpmyadmin/">phpMyAdmin</a></nav>
+<main>
+<h2>HOW-TO Guides</h2>
+<h3>Deploying a PHP application</h3>
+<p>Drop your project into <code>/var/www/html</code> and browse to it. PHP files
+are handled by <code>mod_php</code> under the prefork MPM.</p>
+<h3>Enabling or disabling extensions</h3>
+<p>Extension snippets live in <code>/etc/php/8.3/apache2/conf.d/</code>. Restart
+Apache after any change &mdash; a reload alone leaves the old module resident.</p>
+<h3>Uploading files</h3>
+<p>Limits are set by <code>upload_max_filesize</code> and <code>post_max_size</code>
+in <code>php.ini</code>. Upload progress tracking is enabled by default.</p>
+</main>
+</body></html>
