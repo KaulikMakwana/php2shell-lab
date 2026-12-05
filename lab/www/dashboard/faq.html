@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XAMPP FAQs for Linux</title>
+<link rel="stylesheet" href="/dashboard/style.css">
+</head><body>
+<div class="labwarn">LOCAL LAB TARGET &mdash; DELIBERATELY VULNERABLE (PHP2Shell)</div>
+<header><h1>XAMPP <b>for Linux</b> 8.3.6</h1></header>
+<nav><a href="/dashboard/index.html">Dashboard</a><a href="/applications.html">Applications</a><a href="/dashboard/faq.html">FAQs</a><a href="/dashboard/howto.html">HOW-TO Guides</a><a target="_blank" href="/dashboard/phpinfo.php">PHPInfo</a><a href="/phpmyadmin/">phpMyAdmin</a></nav>
+<main>
+<h2>Frequently Asked Questions</h2>
+<dl>
+<dt>Is XAMPP suitable for production use?</dt>
+<dd>No. XAMPP is a development environment. Default settings leave services open
+and error reporting verbose.</dd>
+<dt>How do I see my PHP configuration?</dt>
+<dd>Open <a href="/dashboard/phpinfo.php">PHPInfo</a>. It reports the loaded
+<code>php.ini</code>, every active extension and all runtime directives.</dd>
+<dt>Where is the document root?</dt>
+<dd><code>/var/www/html</code></dd>
+<dt>How do I administer the database?</dt>
+<dd>Through <a href="/phpmyadmin/">phpMyAdmin</a>, which connects over the local
+socket at <code>/var/run/mysqld/mysqld.sock</code>.</dd>
+</dl>
+</main>
+</body></html>

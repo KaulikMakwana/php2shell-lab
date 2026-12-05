@@ -1,0 +1,4 @@
+# runtime crash dumps — never commit
+lab/cores/
+# session/memory state — not part of the lab
+.remember/
