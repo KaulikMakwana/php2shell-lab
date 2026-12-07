@@ -4,7 +4,7 @@
 set -euo pipefail
 
 IMAGE="${IMAGE:-php2shell-lab:8.3.6-vuln}"
-REFERENCE="${REFERENCE:-../phpinfo.php}"
+REFERENCE="${REFERENCE:-../phpinfo.html}"
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$HERE"
 
